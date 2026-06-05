@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Home &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Apocalypse Operations Center</h1>
+  <p class="lede">
+    The zombie outbreak is in full swing. This dashboard tracks every survivor,
+    every hideout, every weapon, and every encounter. Use the links above to query
+    the database in real time.
+  </p>
+
+  <div class="card-grid">
+    <a href="{{ url_for('survivors') }}" class="card-link">
+      <div class="card">
+        <div class="card-tag">DONE</div>
+        <h3>Survivors</h3>
+        <p>Roster of every person still alive. Already built. Study this one.</p>
+      </div>
+    </a>
+    <a href="{{ url_for('leaderboard') }}" class="card-link">
+      <div class="card todo">
+        <div class="card-tag">CHALLENGE 1</div>
+        <h3>Kill Leaderboard</h3>
+        <p>Rank survivors by total zombies defeated. Build the query.</p>
+      </div>
+    </a>
+    <a href="{{ url_for('hideouts') }}" class="card-link">
+      <div class="card todo">
+        <div class="card-tag">CHALLENGE 2</div>
+        <h3>Hideout Census</h3>
+        <p>List hideouts and count residents in each.</p>
+      </div>
+    </a>
+    <a href="{{ url_for('loadout') }}" class="card-link">
+      <div class="card todo">
+        <div class="card-tag">CHALLENGE 3</div>
+        <h3>Weapon Loadouts</h3>
+        <p>Total firepower per survivor across all weapons.</p>
+      </div>
+    </a>
+    <a href="{{ url_for('homeless') }}" class="card-link">
+      <div class="card todo bonus">
+        <div class="card-tag">BONUS</div>
+        <h3>Homeless Survivors</h3>
+        <p>Find survivors with no hideout. LEFT JOIN territory.</p>
+      </div>
+    </a>
+  </div>
+{% endblock %}

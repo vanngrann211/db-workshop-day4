@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Homeless &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Homeless Survivors</h1>
+  <p class="lede">Survivors with no hideout. Bonus challenge: LEFT JOIN + IS NULL in <code>app.py</code>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Survivor</th><th>Occupation</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row["name"] }}</td>
+          <td>{{ row["occupation"] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

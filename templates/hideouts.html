@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Hideouts &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Hideout Census</h1>
+  <p class="lede">Each safe house and how full it is. Fill in the SQL in <code>app.py</code>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Hideout</th><th>Location</th><th>Capacity</th><th>Residents</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row["name"] }}</td>
+          <td>{{ row["location"] }}</td>
+          <td>{{ row["capacity"] }}</td>
+          <td>{{ row["residents"] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

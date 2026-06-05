@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Loadouts &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Weapon Loadouts</h1>
+  <p class="lede">Total firepower each survivor is carrying. Fill in the SQL in <code>app.py</code>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Rank</th><th>Survivor</th><th>Firepower</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row["name"] }}</td>
+          <td>{{ row["firepower"] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

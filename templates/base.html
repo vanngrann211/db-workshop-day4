@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Zombie Survival DB{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-tag">SURVIVAL.DB</span>
+      <span class="brand-sub">apocalypse intelligence dashboard</span>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('survivors') }}">Survivors</a>
+      <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+      <a href="{{ url_for('hideouts') }}">Hideouts</a>
+      <a href="{{ url_for('loadout') }}">Loadouts</a>
+      <a href="{{ url_for('homeless') }}">Homeless</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>SURVIVAL.DB &middot; powered by Flask + SQLite &middot; classroom build</footer>
+</body>
+</html>

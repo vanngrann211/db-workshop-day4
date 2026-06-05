@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Survivors &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Survivor Roster</h1>
+  <p class="lede">Everyone still alive, with the hideout they call home. Homeless survivors show "(none)".</p>
+
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Age</th><th>Occupation</th><th>Hideout</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row["name"] }}</td>
+          <td>{{ row["age"] }}</td>
+          <td>{{ row["occupation"] }}</td>
+          <td>{{ row["hideout"] or "(none)" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

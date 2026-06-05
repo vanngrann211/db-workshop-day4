@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard &middot; Survival DB{% endblock %}
+{% block content %}
+  <h1>Zombie Kill Leaderboard</h1>
+  <p class="lede">Total zombies defeated, per survivor. Fill in the SQL in <code>app.py</code> to make this page work.</p>
+
+  <table>
+    <thead>
+      <tr><th>Rank</th><th>Survivor</th><th>Total Kills</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row["name"] }}</td>
+          <td>{{ row["total_kills"] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
